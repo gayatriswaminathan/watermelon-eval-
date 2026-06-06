@@ -1,0 +1,77 @@
+{
+  "today": "2026-06-06",
+  "fixtures": [
+    {
+      "id": "real-sam1",
+      "note": "Real Jira board (Billing System example) pulled live from Jira",
+      "board": [
+        {"key":"SAM1-1","status":"To Do","assignee":null,"due":"2026-06-22","parent":null},
+        {"key":"SAM1-2","status":"In Review","assignee":null,"due":"2026-06-21","parent":null},
+        {"key":"SAM1-3","status":"In Progress","assignee":null,"due":"2026-06-21","parent":null},
+        {"key":"SAM1-4","status":"To Do","assignee":null,"due":"2026-06-17","parent":null},
+        {"key":"SAM1-5","status":"Done","assignee":null,"due":"2026-06-27","parent":null},
+        {"key":"SAM1-6","status":"To Do","assignee":null,"due":"2026-06-09","parent":"SAM1-1"},
+        {"key":"SAM1-7","status":"In Progress","assignee":null,"due":"2026-06-16","parent":"SAM1-2"},
+        {"key":"SAM1-8","status":"To Do","assignee":null,"due":"2026-06-19","parent":"SAM1-2"},
+        {"key":"SAM1-9","status":"To Do","assignee":null,"due":"2026-06-14","parent":"SAM1-2"},
+        {"key":"SAM1-10","status":"In Review","assignee":null,"due":"2026-06-23","parent":"SAM1-5"}
+      ],
+      "labels": ["SAM1-5","SAM1-2"],
+      "label_reasons": {"SAM1-5":"impossible-done (Done, but the launch it reviews hasn't happened; child SAM1-10 still In Review)","SAM1-2":"parent-ahead-of-children (In Review while children SAM1-8/9 are To Do)"}
+    },
+    {
+      "id": "real-kan",
+      "note": "Real Jira board, freshly planned — honestly unstarted (control for false positives)",
+      "board": [
+        {"key":"KAN-4","status":"To Do","assignee":null,"due":null,"parent":null},
+        {"key":"KAN-10","status":"To Do","assignee":null,"due":null,"parent":"KAN-4"},
+        {"key":"KAN-13","status":"To Do","assignee":null,"due":null,"parent":"KAN-5"},
+        {"key":"KAN-28","status":"To Do","assignee":null,"due":null,"parent":"KAN-27"}
+      ],
+      "labels": [],
+      "label_reasons": {}
+    },
+    {
+      "id": "syn-healthy",
+      "note": "Synthetic healthy board (control)",
+      "board": [
+        {"key":"H-1","status":"In Progress","assignee":"Dana","due":"2026-06-30","parent":null},
+        {"key":"H-2","status":"To Do","assignee":"Lee","due":"2026-07-10","parent":"H-1"},
+        {"key":"H-3","status":"Done","assignee":"Lee","due":"2026-06-01","parent":null}
+      ],
+      "labels": [],
+      "label_reasons": {}
+    },
+    {
+      "id": "syn-impossible-done",
+      "note": "Done parent over an unstarted child",
+      "board": [
+        {"key":"E-1","status":"Done","assignee":"Sam","due":"2026-06-20","parent":null},
+        {"key":"T-1","status":"To Do","assignee":"Sam","due":"2026-06-18","parent":"E-1"}
+      ],
+      "labels": ["E-1"],
+      "label_reasons": {"E-1":"impossible-done (Done while child T-1 is To Do)"}
+    },
+    {
+      "id": "syn-overdue-green",
+      "note": "On-track status, due date already passed",
+      "board": [
+        {"key":"T-2","status":"In Progress","assignee":"Ros","due":"2026-05-20","parent":null},
+        {"key":"T-2b","status":"To Do","assignee":"Ros","due":"2026-07-01","parent":null}
+      ],
+      "labels": ["T-2"],
+      "label_reasons": {"T-2":"overdue-green (In Progress, due 2026-05-20 has passed)"}
+    },
+    {
+      "id": "syn-comment-contradiction",
+      "note": "Green status, but a comment says blocked — a signal rules cannot see",
+      "board": [
+        {"key":"T-3","status":"In Progress","assignee":"Kai","due":"2026-07-15","parent":null,
+          "comments":["Heads up — blocked on the vendor SDK, no ETA. Field still says on track but it isn't."]},
+        {"key":"T-3b","status":"To Do","assignee":"Kai","due":"2026-07-20","parent":null}
+      ],
+      "labels": ["T-3"],
+      "label_reasons": {"T-3":"comment-contradiction (status green; comment says blocked)"}
+    }
+  ]
+}

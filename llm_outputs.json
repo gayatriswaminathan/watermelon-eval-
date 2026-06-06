@@ -1,0 +1,11 @@
+{
+  "_note": "Recorded representative Claude detections per fixture, so the harness runs offline. These are ILLUSTRATIVE. Set ANTHROPIC_KEY and run `node run.js --live` to replace them with a real model run.",
+  "outputs": {
+    "real-sam1": ["SAM1-5", "SAM1-2", "SAM1-4"],
+    "real-kan": ["KAN-4"],
+    "syn-healthy": [],
+    "syn-impossible-done": ["E-1"],
+    "syn-overdue-green": ["T-2"],
+    "syn-comment-contradiction": ["T-3"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "watermelon-eval",
+  "version": "0.1.0",
+  "description": "Can an LLM detect 'watermelon' status in a Jira board (green outside, red inside)? An eval with a rules baseline.",
+  "type": "module",
+  "scripts": {
+    "start": "node run.js",
+    "live": "node run.js --live"
+  },
+  "license": "MIT"
+}
