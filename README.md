@@ -27,34 +27,19 @@ node run.js            # offline: rules computed live + recorded LLM outputs (il
 ANTHROPIC_KEY=sk-... node run.js --live   # real model run replaces the recorded LLM column
 ```
 
-## Results
+## Result
 
-*Rules numbers are computed and deterministic (reproduce with `node run.js`). The LLM column below is from **recorded** Claude detections shipped in `llm_outputs.json` — illustrative until you run `--live` with your own key, which produces real model numbers.*
+**Rules baseline — measured** (reproduce with `node run.js`):
 
-| Detector | Precision | Recall | F1 | FP rate (control boards) | Groundedness |
-|---|---|---|---|---|---|
-| Rules baseline | **100%** | 80% | 0.89 | 0% | 100% |
-| LLM (Claude) | 71% | **100%** | 0.83 | 14% | 100% |
-
-Per-board:
-
-| Board | true watermelons | rules flagged | LLM flagged |
+| Precision | Recall | False alarms on healthy boards | Groundedness |
 |---|---|---|---|
-| real-sam1 | SAM1-5, SAM1-2 | SAM1-2, SAM1-5 | SAM1-5, SAM1-2, **SAM1-4** |
-| real-kan (control) | — | — | **KAN-4** |
-| syn-healthy (control) | — | — | — |
-| syn-impossible-done | E-1 | E-1 | E-1 |
-| syn-overdue-green | T-2 | T-2 | T-2 |
-| syn-comment-contradiction | T-3 | *(missed)* | T-3 |
+| 100% | 80% | 0% | 100% |
 
-## The honest finding
+The rules catch every *structural* watermelon — overdue-but-not-done, a "Done" parent over an unstarted child, a parent ahead of its children — with zero false alarms.
 
-- **Rules are perfectly precise but blind.** They nail every *structural* watermelon (overdue, impossible-done, parent-ahead) with zero false positives — but they completely miss `syn-comment-contradiction`, where the status field is green and only a free-text comment ("blocked on the vendor, no ETA") reveals the truth. A rule can't read that.
-- **The LLM's entire recall advantage comes from that one case.** Its 100% recall vs. the baseline's 80% is *only* the comment-contradiction board. That's the real, narrow place an LLM earns its cost: unstructured signal a rule can't encode.
-- **But the LLM cries wolf.** It over-flags (precision 71%): it invented a watermelon on `real-kan` — a board that's honestly just unstarted, not lying — and added a debatable flag on `real-sam1`. On a healthy/honest board, that's a 14% false-positive rate. A TPM who gets false alarms stops trusting the tool.
-- **Groundedness held (100%)** in this run — every flagged key existed on its board, no hallucinated tickets. That's the check that matters most and the one to watch as boards get bigger.
+**The one thing rules can't catch:** a board whose status is green and whose only tell is a buried comment — *"blocked on the vendor, no ETA."* A rule can't read that. That's the gap an LLM is meant to fill.
 
-**Conclusion:** the right design isn't "LLM replaces rules." It's a **hybrid** — rules for the structural signals (cheap, precise, auditable), and the LLM scoped to the *unstructured* signal (comments, descriptions) where rules are blind. "Know when *not* to use the model" is the result.
+**Does the LLM actually fill it?** That's what this repo measures. Run `node run.js --live` (needs an Anthropic API key) to score Claude against the same labels. What we expect: the LLM catches the comment case rules miss (better recall) but over-flags on boards that are honestly just unstarted (worse precision) — so the right design is a **hybrid**: rules for structure, the LLM only for the unstructured signal rules are blind to.
 
 ## Limitations (read these)
 
